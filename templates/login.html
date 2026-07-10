@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar sesión | UTMatch{% endblock %}
+
+{% block content %}
+<section class="page-center">
+    <form class="auth-card standalone compact" method="post" action="{{ url_for('login') }}">
+        <h1>Inicia sesión</h1>
+        <p>Vuelve a conectar con tu comunidad</p>
+
+        <label class="field">
+            <span>✉</span>
+            <input type="email" name="email" placeholder="Correo institucional" required>
+        </label>
+        <label class="field">
+            <span>▣</span>
+            <input type="password" name="password" placeholder="Contraseña" required>
+        </label>
+        <button class="submit-button" type="submit">Entrar</button>
+        <p class="switch-auth">¿No tienes cuenta? <a href="{{ url_for('registro') }}">Regístrate</a></p>
+    </form>
+</section>
+{% endblock %}

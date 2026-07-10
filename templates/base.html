@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}UTMatch{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('index') }}" aria-label="UTMatch inicio">
+            <span class="brand-ut">UT</span><span class="brand-match">match</span>
+        </a>
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a href="{{ url_for('index') }}">Inicio</a>
+            <a href="{{ url_for('explorar') }}">Explorar</a>
+            <a href="{{ url_for('sobre_nosotros') }}">Sobre nosotros</a>
+            <a href="{{ url_for('ayuda') }}">Ayuda</a>
+        </nav>
+        <div class="header-actions">
+            {% if session.get("user_id") %}
+                <span class="hello">{{ session.get("user_name") }}</span>
+                <a class="link-action" href="{{ url_for('logout') }}">Salir</a>
+            {% else %}
+                <a class="link-action" href="{{ url_for('login') }}">Iniciar sesión</a>
+                <a class="primary-action" href="{{ url_for('registro') }}">Regístrate</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alerts" aria-live="polite">
+                    {% for category, message in messages %}
+                        <p class="alert alert-{{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

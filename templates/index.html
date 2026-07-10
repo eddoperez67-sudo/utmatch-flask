@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}UTMatch | Conecta dentro de tu universidad{% endblock %}
+
+{% block content %}
+<section class="hero-shell">
+    <div class="hero-copy">
+        <div class="hero-logo">
+            <span class="brand-ut">UT</span><span class="brand-match">match</span>
+        </div>
+        <h1><span>Conecta. Comparte.</span> Encuentra tu match.</h1>
+        <div class="love-divider" aria-hidden="true"><span></span><b>♥</b><span></span></div>
+        <p>Únete a UTMatch y conoce personas con intereses similares dentro de la universidad.</p>
+        <div class="student-illustration" aria-hidden="true">
+            <div class="bubble bubble-green">♥</div>
+            <div class="person person-left">
+                <div class="hair"></div><div class="face"></div><div class="hoodie"></div><div class="phone"></div>
+            </div>
+            <div class="person person-right">
+                <div class="hair"></div><div class="face"></div><div class="hoodie"></div><div class="phone"></div>
+            </div>
+            <div class="bubble bubble-red">♥</div>
+            <div class="campus-line"></div>
+        </div>
+    </div>
+
+    <section class="auth-card" aria-labelledby="registro-titulo">
+        <h2 id="registro-titulo">Crea tu cuenta</h2>
+        <p>Llena tus datos para comenzar</p>
+        {% include "partials/register_form.html" %}
+    </section>
+</section>
+{% endblock %}

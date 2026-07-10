@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Ayuda | UTMatch{% endblock %}
+
+{% block content %}
+<section class="info-page">
+    <h1>Ayuda</h1>
+    <p>Para probar la app, importa la base de datos, registra una cuenta y entra a la sección Explorar.</p>
+    <div class="info-columns">
+        <article>
+            <h2>Registro</h2>
+            <p>Usa un correo institucional y una contraseña de al menos 8 caracteres.</p>
+        </article>
+        <article>
+            <h2>Base de datos</h2>
+            <p>Si aparece un error de conexión, revisa que MySQL esté activo en XAMPP y que el archivo `.env` tenga los datos correctos.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

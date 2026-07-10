@@ -1,0 +1,39 @@
+<form class="register-form" method="post" action="{{ url_for('registro') }}">
+    <label class="field">
+        <span>♙</span>
+        <input type="text" name="nombre" placeholder="Nombre completo" required>
+    </label>
+    <label class="field">
+        <span>✉</span>
+        <input type="email" name="email" placeholder="Correo institucional (ej. nombre@utdelacarrera.edu.mx)" required>
+    </label>
+    <label class="field">
+        <span>▦</span>
+        <input type="date" name="fecha_nacimiento" max="{{ max_birthdate or '' }}" required>
+    </label>
+    <label class="field">
+        <span>⚥</span>
+        <select name="genero" required>
+            <option value="">Género</option>
+            <option value="Mujer">Mujer</option>
+            <option value="Hombre">Hombre</option>
+            <option value="No binario">No binario</option>
+            <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+        </select>
+    </label>
+    <label class="field">
+        <span>▣</span>
+        <input type="password" name="password" placeholder="Contraseña" minlength="8" required>
+    </label>
+    <label class="field">
+        <span>▣</span>
+        <input type="password" name="confirmar" placeholder="Confirmar contraseña" minlength="8" required>
+    </label>
+    <button class="submit-button" type="submit">Registrarme</button>
+    <div class="social-separator"><span></span><b>o regístrate con</b><span></span></div>
+    <div class="social-grid">
+        <button type="button" class="social-button google-dot">Google</button>
+        <button type="button" class="social-button microsoft-dot">Microsoft</button>
+    </div>
+    <p class="switch-auth">¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión</a></p>
+</form>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Explorar | UTMatch{% endblock %}
+
+{% block content %}
+<section class="content-band">
+    <div class="content-heading">
+        <h1>Explorar perfiles</h1>
+        <p>Una primera vista para conectar por carrera e intereses.</p>
+    </div>
+    <div class="profile-grid">
+        {% for perfil in perfiles %}
+            <article class="profile-card">
+                <div class="avatar">{{ perfil.nombre[0] }}</div>
+                <h2>{{ perfil.nombre }}</h2>
+                <p class="career">{{ perfil.carrera }}</p>
+                <p>{{ perfil.intereses }}</p>
+                <button type="button">Enviar interés</button>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

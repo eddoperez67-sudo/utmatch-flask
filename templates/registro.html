@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Crear cuenta | UTMatch{% endblock %}
+
+{% block content %}
+<section class="page-center">
+    <section class="auth-card standalone" aria-labelledby="registro-titulo">
+        <h1 id="registro-titulo">Crea tu cuenta</h1>
+        <p>Llena tus datos para comenzar</p>
+        {% include "partials/register_form.html" %}
+    </section>
+</section>
+{% endblock %}
